@@ -1,95 +1,65 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+// Home com seção hero e grid de cards de artistas fictícios
+import ArtistCard, { Artist } from '../components/ArtistCard';
 
-export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+const artists: Artist[] = [
+  {
+    name: 'Rede de pop',
+    genre: 'Indie Pop',
+    bio: 'Voz suave e letras profundas, Luna encanta com melodias etéreas.',
+    image: '/globe.svg',
+  },
+  {
+    name: 'Echo Drive',
+    genre: 'Synthwave',
+    bio: 'Batidas retrô e energia futurista, Echo Drive é pura nostalgia.',
+    image: '/next.svg',
+  },
+  {
+    name: 'Rock and Roll',
+    genre: 'Rock',
+    bio: 'Guitarras marcantes e presença de palco, é intensidade.',
+    image: '/vercel.svg',
+  },
+  {
+    name: 'Marshmello',
+    genre: 'Electronica',
+    bio: 'Mistura de sons eletrônicos e experimentais, Marshmello surpreende.',
+    image: '/window.svg',
+  },
+];
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+const HomePage = () => (
+  <main className="main-content">
+    <section className="hero">
+      <h1>Descubra Música Independente do RodizosMusic</h1>
+      <p>Explore artistas inovadores e estilos únicos. Siga, compartilhe e apoie talentos independentes!</p>
+    </section>
+
+    {/* Player estético visual */}
+    <section className="main-player">
+      <div className="player-container">
+        <img src="/globe.svg" alt="Artista em reprodução" className="player-image" />
+        <div className="player-info">
+          <span className="player-title">Rede de pop - Indie Pop</span>
+          <span className="player-time">01:12 / 03:45</span>
         </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
-}
+        <div className="player-controls">
+          <button className="player-btn" disabled aria-label="Anterior">⏮️</button>
+          <button className="player-btn" disabled aria-label="Play/Pause">▶️</button>
+          <button className="player-btn" disabled aria-label="Próxima">⏭️</button>
+        </div>
+        <div className="player-bar">
+          <div className="player-bar__progress" style={{ width: '35%' }} />
+        </div>
+      </div>
+    </section>
+
+    <section className="artists-grid">
+      {artists.map((artist) => (
+        <ArtistCard key={artist.name} artist={artist} />
+      ))}
+    </section>
+  </main>
+);
+
+export default HomePage;
